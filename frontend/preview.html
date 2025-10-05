@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Preview</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #f4f4f4; /* Lighter background for the page */
+        }
+        .App {
+            text-align: center;
+        }
+        .navbar {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .navbar-brand {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        .navbar-links a, .navbar-icons a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+        .navbar-icons a {
+            font-size: 1.2em;
+        }
+        .page {
+            display: none; /* Hide pages by default */
+            padding: 20px;
+        }
+        .page.active {
+            display: block; /* Show active page */
+        }
+        .product-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .product {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin: 10px;
+            padding: 15px;
+            width: 250px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .product:hover {
+            transform: translateY(-5px);
+        }
+        .product img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .product h3 {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+        .product p {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="App">
+        <nav class="navbar">
+            <div class="navbar-brand">Plant & Flower Haven</div>
+            <div class="navbar-links">
+                <a onclick="showPage('home')">Home</a>
+                <a onclick="showPage('shop')">Shop</a>
+                <a onclick="showPage('about')">About</a>
+            </div>
+            <div class="navbar-icons">
+                <a onclick="showPage('cart')">&#128722;</a> <!-- Cart Icon -->
+                <a onclick="showPage('profile')">&#128100;</a> <!-- User Icon -->
+            </div>
+        </nav>
+        <main>
+            <div id="home" class="page active">
+                <h2>Our Collection</h2>
+                <div class="product-list" id="product-list-home"></div>
+            </div>
+            <div id="shop" class="page">
+                <h2>Our Collection</h2>
+                <div class="product-list" id="product-list-shop"></div>
+            </div>
+            <div id="about" class="page">
+                <h2>About Us</h2>
+                <p>Welcome to Plant & Flower Haven, your one-stop shop for the finest plants and flowers.</p>
+            </div>
+            <div id="cart" class="page">
+                <h2>Your Cart</h2>
+                <p>Your shopping cart is empty.</p>
+            </div>
+            <div id="profile" class="page">
+                <h2>Your Profile</h2>
+                <p>Login to see your profile.</p>
+            </div>
+        </main>
+    </div>
+    <script>
+        const products = [
+            {
+                _id: '1',
+                name: 'Monstera Deliciosa',
+                imageUrl: 'https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=250&h=200&fit=crop',
+                price: 3500.00,
+            },
+            {
+                _id: '2',
+                name: 'Pink Rose Bouquet',
+                imageUrl: 'https://images.unsplash.com/photo-1560790671-b76574585b14?w=250&h=200&fit=crop',
+                price: 2550.00,
+            },
+            {
+                _id: '3',
+                name: 'Snake Plant',
+                imageUrl: 'https://images.unsplash.com/photo-1593687834646-73564620a7a2?w=250&h=200&fit=crop',
+                price: 2200.00,
+            },
+            {
+                _id: '4',
+                name: 'Fiddle Leaf Fig',
+                imageUrl: 'https://images.unsplash.com/photo-1584589167171-541ce45f1eea?w=250&h=200&fit=crop',
+                price: 4500.00,
+            },
+            {
+                _id: '5',
+                name: 'Tulip Arrangement',
+                imageUrl: 'https://images.unsplash.com/photo-1520763185222-c2a34277ac6c?w=250&h=200&fit=crop',
+                price: 3200.00,
+            },
+            {
+                _id: '6',
+                name: 'Spider Plant',
+                imageUrl: 'https://images.unsplash.com/photo-1633522143259-26d222a351b7?w=250&h=200&fit=crop',
+                price: 1800.00,
+            },
+            {
+                _id: '7',
+                name: 'Orchid',
+                imageUrl: 'https://images.unsplash.com/photo-1519336056116-AC5233a03315?w=250&h=200&fit=crop',
+                price: 4800.00,
+            },
+            {
+                _id: '8',
+                name: 'Sunflower Bouquet',
+                imageUrl: 'https://images.unsplash.com/photo-1596851370945-39e4a7c8a017?w=250&h=200&fit=crop',
+                price: 2800.00,
+            },
+            {
+                _id: '9',
+                name: 'ZZ Plant',
+                imageUrl: 'https://images.unsplash.com/photo-1614555133883-1ab8739f7172?w=250&h=200&fit=crop',
+                price: 2600.00,
+            },
+        ];
+
+        function renderProducts(containerId) {
+            const productListContainer = document.getElementById(containerId);
+            productListContainer.innerHTML = ''; // Clear existing products
+            products.forEach(product => {
+                const productDiv = document.createElement('div');
+                productDiv.className = 'product';
+                productDiv.innerHTML = `
+                    <img src="${product.imageUrl}" alt="${product.name}" />
+                    <h3>${product.name}</h3>
+                    <p>Kshs ${product.price.toFixed(2)}</p>
+                `;
+                productListContainer.appendChild(productDiv);
+            });
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Initial render
+        renderProducts('product-list-home');
+        renderProducts('product-list-shop');
+        showPage('home');
+    </script>
+</body>
+</html>
